@@ -167,11 +167,21 @@ jobs:
           echo "1" > ./wrt/tmp/.build
           echo "restored build cache: ${{steps.cache-restore.outputs.cache-matched-key}}"
 
+      - name: test
+        run: |
+          cd ./wrt/
+
+          echo "src-git testapp https://github.com/ghostzhao/tmp.git" >> feeds.conf.default
+
       - name: Update Feeds
         run: |
           cd ./wrt/
 
           ./scripts/feeds update -a
+          rm -rf feeds/luci/applications/luci-app-nps
+          ./scripts/feeds install -a
+          ./scripts/feeds update -a
+          rm -rf feeds/luci/applications/luci-app-nps
           ./scripts/feeds install -a
 
       - name: Custom Packages
